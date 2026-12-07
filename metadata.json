@@ -1,0 +1,6 @@
+{
+  "name": "خط البرية — موسوعة الحياة البرية",
+  "description": "سلسلة وثائقية تفاعلية وموسوعة شاملة لهويات الحيوانات البرية وأعمارها ومواصفاتها مع انتقالات بوابة الشمس بتقنية WebGL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

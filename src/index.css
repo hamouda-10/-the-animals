@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #121213;
+    color: #ffffff;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-ruqaa {
+  font-family: 'Aref Ruqaa', serif;
+  letter-spacing: 0 !important;
+}
+
+.font-body {
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* Hide native cursor only on desktop fine-pointer devices */
+@media (pointer: fine) {
+  .wildline-root,
+  .wildline-root * {
+    cursor: none !important;
+  }
+}
+
+/* Custom Cursor Ring & Capsule */
+.wl-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  border: 1.5px solid #ffffff;
+  border-radius: 11px;
+  pointer-events: none;
+  z-index: 90;
+  will-change: transform, height, margin-top, opacity;
+  box-sizing: border-box;
+}
+
+.wl-cursor-fill {
+  position: absolute;
+  inset: 2px;
+  border-radius: 999px;
+  background-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .wl-cursor {
+    display: none !important;
+  }
+}
+
+/* Episode Slides */
+.slide {
+  position: absolute;
+  inset: 0;
+  background-color: #121213;
+  will-change: clip-path;
+  overflow: hidden;
+}
+
+.slide .in {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.slide canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Title Block (RTL Right Side) */
+.wl-tx {
+  position: absolute;
+  right: 7.5%;
+  top: 20%;
+  width: min(26vw, 390px);
+  z-index: 6;
+  will-change: transform;
+  pointer-events: auto;
+}
+
+.wl-title {
+  font-family: 'Aref Ruqaa', serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, min(4.25vw, 7.6vh), 4.6rem);
+  line-height: 1.24;
+  color: #ffffff;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
+}
+
+.wl-body {
+  margin-top: 1.8vh;
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(13px, min(0.86vw, 1.5vh), 15px);
+  line-height: 1.82;
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+}
+
+/* Caption & Counter Block (RTL Left Side) */
+.wl-cap {
+  position: absolute;
+  left: 5.4%;
+  top: 41%;
+  z-index: 6;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 1.5vw;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.wl-cap-text {
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(12px, min(0.78vw, 1.38vh), 14px);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.84);
+  text-align: left;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+}
+
+.wl-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85vh;
+  font-family: 'Aref Ruqaa', serif;
+  font-size: clamp(16px, min(1.05vw, 1.9vh), 20px);
+  line-height: 1;
+}
+
+.wl-counter-rule {
+  width: 1.4vw;
+  min-width: 18px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.42);
+}
+
+/* Play / Explore Button Centered on Disc */
+.wl-play-wrap {
+  position: absolute;
+  z-index: 8;
+  transform: translate(-50%, -50%);
+  will-change: opacity;
+}
+
+.wl-play-btn {
+  width: min(6.6vw, 11.6vh);
+  height: min(6.6vw, 11.6vh);
+  min-width: 60px;
+  min-height: 60px;
+  border-radius: 999px;
+  border: clamp(1.5px, 0.16vw, 2.5px) solid #ffffff;
+  background: rgba(18, 18, 19, 0.14);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), background-color 0.25s ease;
+  outline: none;
+}
+
+.wl-play-btn:hover,
+.wl-play-btn:focus-visible {
+  transform: scale(1.08);
+  background: rgba(18, 18, 19, 0.3);
+}
+
+.wl-play-tri {
+  width: 32%;
+  height: 32%;
+  transform: translateX(8%);
+  fill: #ffffff;
+}
+
+/* Top Logo Hollow Rounded Square */
+.wl-logo-box {
+  width: min(2.1vw, 3.8vh);
+  height: min(2.1vw, 3.8vh);
+  min-width: 24px;
+  min-height: 24px;
+  border: clamp(2.5px, min(0.3vw, 0.55vh), 4.5px) solid #ffffff;
+  border-radius: clamp(3px, 0.2vw, 5px);
+  box-sizing: border-box;
+}
+
+/* Animated Mouse Scroll Icon */
+.wl-mouse {
+  width: 22px;
+  height: 36px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.wl-mouse:hover {
+  transform: translateY(2px);
+  border-color: #ffffff;
+}
+
+.wl-mouse-wheel {
+  width: 2px;
+  height: 7px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  margin-top: 7px;
+  animation: wlWheelSlide 1.8s ease-in-out infinite;
+}
+
+@keyframes wlWheelSlide {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(11px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+/* Sound Bars Equalizer */
+.wl-sound-bar {
+  width: 2px;
+  background-color: #ffffff;
+  border-radius: 1px;
+  transition: height 0.2s ease, opacity 0.2s ease;
+}
+
+.wl-sound-on .wl-sound-bar:nth-child(1) {
+  animation: wlEq 0.9s ease-in-out infinite alternate;
+}
+.wl-sound-on .wl-sound-bar:nth-child(2) {
+  animation: wlEq 0.65s ease-in-out 0.15s infinite alternate;
+}
+.wl-sound-on .wl-sound-bar:nth-child(3) {
+  animation: wlEq 1.05s ease-in-out 0.3s infinite alternate;
+}
+.wl-sound-on .wl-sound-bar:nth-child(4) {
+  animation: wlEq 0.75s ease-in-out 0.1s infinite alternate;
+}
+
+@keyframes wlEq {
+  0% {
+    transform: scaleY(0.35);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* Custom Dark Scrollbar for Modals */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* Portrait Responsive Rules */
+@media (max-aspect-ratio: 1/1) {
+  .wl-tx {
+    right: 6.5%;
+    top: 12%;
+    width: 64vw;
+  }
+
+  .wl-title {
+    font-size: 9vw;
+    line-height: 1.22;
+  }
+
+  .wl-body {
+    font-size: clamp(12.5px, 2.8vw, 15px);
+    margin-top: 1.4vh;
+  }
+
+  .wl-cap {
+    left: 6.5%;
+    top: auto;
+    bottom: 15%;
+    gap: 3vw;
+  }
+
+  .wl-cap-text {
+    font-size: clamp(11.5px, 2.4vw, 14px);
+  }
+
+  .wl-counter {
+    font-size: clamp(14px, 3.2vw, 18px);
+  }
+
+  .wl-play-btn {
+    width: 14vw;
+    height: 14vw;
+    min-width: 54px;
+    min-height: 54px;
+  }
+
+  .wl-hide-portrait {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-mouse-wheel,
+  .wl-sound-on .wl-sound-bar {
+    animation: none;
+  }
+}
